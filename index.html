@@ -514,7 +514,7 @@
 
         <h1>Selamat Menikah</h1>
         <p class="subtitle">
-          Doa terbaik untuk Mba <b id="coupleShort">Dinda</b> yang lagi rayakan hari bahagia.
+          Doa terbaik untuk <b id="coupleShort">Dito</b> yang lagi rayakan hari bahagia.
         </p>
 
         <div class="input">
@@ -938,8 +938,8 @@
         <div class="w-body">
           <div class="w-frame">
             <div class="w-kicker">UCAPAN UNTUK</div>
-            <div class="w-guest" id="guestBig">Dinda</div>
-            <div class="w-quote" id="guestTagline">" Halo Mba Dinda, selamat menempuh hidup baru" 🤍</div>
+            <div class="w-guest" id="guestBig">Dito</div>
+            <div class="w-quote" id="guestTagline">" Halo Dito, selamat menempuh hidup baru" 🤍</div>
             <div class="w-divider"></div>
           </div>
 
@@ -1034,10 +1034,10 @@
        KONFIGURASI (EDIT INI)
        ====================== */
     const CONFIG = {
-      targetDefault: "Dinda",
+      targetDefault: "Dito",
       sender: "Yoga",
       sealText: "🤍",
-      tagline: (target) => `" Halo Mba ${target}, selamat menempuh hidup baru" 🤍`,
+      tagline: (target) => `" Halo ${target}, selamat menempuh hidup baru" 🤍`,
       message: (target) => (
 `,
 
@@ -1139,13 +1139,14 @@ warahmah"`
     senderName.textContent = CONFIG.sender || "Keluarga";
     sealTextEl.textContent = CONFIG.sealText || "❤";
 
-    const savedTarget = localStorage.getItem("targetName");
-    const initTarget = (savedTarget || CONFIG.targetDefault || "Dinda").trim();
-    targetNameEl.value = initTarget;
-    coupleShort.textContent = initTarget;
+    const defaultTarget = (CONFIG.targetDefault || "Dito").trim();
+    let currentTarget = defaultTarget;
+    targetNameEl.value = "";
+    coupleShort.textContent = defaultTarget;
 
     targetNameEl.addEventListener("input", () => {
-      coupleShort.textContent = (targetNameEl.value || CONFIG.targetDefault || "Dinda").trim();
+      const currentValue = targetNameEl.value.trim();
+      coupleShort.textContent = currentValue || defaultTarget;
     });
 
     /* ======================
@@ -1307,7 +1308,7 @@ warahmah"`
        ISI KARTU SAAT DIBUKA
        ====================== */
     async function fillInvitation(){
-      const target = (localStorage.getItem("targetName") || CONFIG.targetDefault || "Dinda").trim();
+      const target = (currentTarget || defaultTarget).trim();
 
       guestBig.textContent = target;
       guestTagline.textContent = CONFIG.tagline(target);
@@ -1325,8 +1326,8 @@ warahmah"`
        FLOW: COVER -> AMPLOP
        ====================== */
     openBtn.addEventListener("click", () => {
-      const target = (targetNameEl.value || CONFIG.targetDefault || "Dinda").trim();
-      localStorage.setItem("targetName", target);
+      const typedName = targetNameEl.value.trim();
+      currentTarget = typedName || defaultTarget;
 
       cover.style.transition = "0.45s ease";
       cover.style.transform = "translateY(6px) scale(.98)";
